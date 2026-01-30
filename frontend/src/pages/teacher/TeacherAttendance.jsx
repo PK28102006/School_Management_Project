@@ -208,6 +208,7 @@ const TeacherAttendance = () => {
   }, []);
 
   const fetchAssignedClasses = async () => {
+    console.log("TeacherAttendance: fetchAssignedClasses started");
     try {
       const response = await teacherAPI.getAssignedClasses();
       setAssignedClasses(response.data.classes || []);
@@ -218,6 +219,7 @@ const TeacherAttendance = () => {
   };
 
   const fetchStudents = async (classId) => {
+    console.log("TeacherAttendance: fetchStudents called with classId:", classId);
     try {
       const response = await teacherAPI.getStudents(classId);
       setStudents(response.data || []);
@@ -252,6 +254,7 @@ const TeacherAttendance = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    console.log("TeacherAttendance: handleSubmit triggered");
     if (!showStudents) {
       alert("Please select a class first");
       return;
@@ -265,12 +268,17 @@ const TeacherAttendance = () => {
         })
       );
 
-      await teacherAPI.markAttendance({
+      const payload = {
         ...attendanceData,
         attendanceData: attendanceArray,
-      });
+      };
+      
+      console.log("Submitting Attendance Payload:", payload);
+
+      await teacherAPI.markAttendance(payload);
       alert("Attendance marked successfully!");
     } catch (error) {
+      console.error("Error marking attendance:", error);
       alert("Error marking attendance");
     }
   };

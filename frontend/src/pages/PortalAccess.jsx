@@ -6,7 +6,7 @@ import BackButton from "../components/common/BackButton";
 
 const Container = styled.div`
   min-height: 100vh;
-  background: linear-gradient(135deg, var(--background) 0%,red 100%);
+  background: linear-gradient(135deg, var(--background) 0%,white 100%);
   display: flex;
   align-items: center;
   justify-content: center;

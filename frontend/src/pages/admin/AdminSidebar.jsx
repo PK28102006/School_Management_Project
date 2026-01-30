@@ -14,17 +14,14 @@ import {
 import { useAuth } from '../../context/AuthContext';
 
 const SidebarContainer = styled.div`
-  width: 250px;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   background: var(--surface);
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  position: fixed;
-  left: 0;
-  top: 0;
   padding: 24px;
-  z-index: 100;
+  overflow-y: auto;
 `;
 
 const Header = styled.div`

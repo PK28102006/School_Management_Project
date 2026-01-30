@@ -94,6 +94,8 @@ const getStudentsForAttendance = async (req, res) => {
 const markAttendance = async (req, res) => {
   try {
     const { date, classId, subject, attendanceData } = req.body;
+    
+    console.log("Teacher Controller: markAttendance body:", req.body);
 
     // Delete existing attendance for this date, class, and subject
     await Attendance.deleteMany({ date: new Date(date), classId, subject });

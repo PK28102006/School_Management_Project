@@ -11,6 +11,7 @@ api.interceptors.request.use((config) => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
+  console.log(`Starting Request: ${config.method.toUpperCase()} ${config.url}`, config);
   return config;
 }, (error) => {
   return Promise.reject(error);
@@ -69,14 +70,22 @@ export const adminAPI = {
   getStudents: () => api.get("/admin/students"),
   registerStudent: (data) =>
     api.post("/admin/register", { ...data, role: "student" }),
+  deleteStudent: (id) => api.delete(`/admin/students/${id}`),
+  updateStudent: (id, data) => api.put(`/admin/students/${id}`, data),
+
   // Teachers
   getTeachers: () => api.get("/admin/teachers"),
   registerTeacher: (data) =>
     api.post("/admin/register", { ...data, role: "teacher" }),
+  deleteTeacher: (id) => api.delete(`/admin/teachers/${id}`),
+  updateTeacher: (id, data) => api.put(`/admin/teachers/${id}`, data),
+
   // Parents
   getParents: () => api.get("/admin/parents"),
   registerParent: (data) =>
     api.post("/admin/register", { ...data, role: "parent" }),
+  deleteParent: (id) => api.delete(`/admin/parents/${id}`),
+  updateParent: (id, data) => api.put(`/admin/parents/${id}`, data),
   // Classes
   getClasses: () => api.get("/admin/classes"),
   addClass: (data) => api.post("/admin/classes", data),

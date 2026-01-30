@@ -1,36 +1,46 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
-import AdminSidebar from "./AdminSidebar";
-import Topbar from "../../components/common/Topbar";
+import DashboardLayout from "../../components/common/DashboardLayout";
 import { adminAPI } from "../../services/api";
-import { FaTrash } from "react-icons/fa";
-
-const Layout = styled.div`
-  display: flex;
-  min-height: 100vh;
-`;
-
-const Main = styled.main`
-  margin-left: 250px;
-  flex: 1;
-  padding: 30px;
-  background: #f8fafc;
-`;
+import { FaTrash, FaBook, FaPlus } from "react-icons/fa";
 
 const Container = styled.div`
   max-width: 800px;
   margin: 0 auto;
 `;
 
+const Header = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+`;
+
+const Title = styled.h1`
+  font-size: 28px;
+  color: var(--text-primary);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+`;
+
+const Subtitle = styled.p`
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-top: 5px;
+`;
+
 const FormCard = styled.form`
   background: white;
   padding: 24px;
   border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-sm);
   margin-bottom: 30px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  border: 1px solid var(--border);
 `;
 
 const InputGroup = styled.div`
@@ -42,35 +52,44 @@ const InputGroup = styled.div`
 const Label = styled.label`
   font-size: 14px;
   font-weight: 500;
-  color: #64748b;
+  color: var(--text-secondary);
 `;
 
 const Input = styled.input`
   padding: 10px 14px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 14px;
   outline: none;
+  background: var(--background);
+  color: var(--text-primary);
 
   &:focus {
-    border-color: #2563eb;
+  &:focus {
+    border-color: var(--admin-accent);
+    background: white;
+  }
+    background: white;
   }
 `;
 
 const Select = styled.select`
   padding: 10px 14px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 14px;
   outline: none;
+  background: var(--background);
+  color: var(--text-primary);
 
   &:focus {
-    border-color: #2563eb;
+    border-color: var(--admin-accent);
+    background: white;
   }
 `;
 
 const Button = styled.button`
-  background: #2563eb;
+  background: linear-gradient(135deg, var(--admin-accent) 0%, #dc2626 100%);
   color: white;
   padding: 12px;
   border: none;
@@ -78,9 +97,14 @@ const Button = styled.button`
   font-weight: 600;
   cursor: pointer;
   align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
 
   &:hover {
-    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
   }
 `;
 
@@ -94,27 +118,34 @@ const SubjectItem = styled.div`
   background: white;
   padding: 20px;
   border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
 `;
 
 const SubjectInfo = styled.div`
   h4 {
     margin: 0 0 4px 0;
-    color: #1e293b;
+    color: var(--text-primary);
     font-size: 16px;
   }
   p {
     margin: 0;
-    color: #64748b;
+    color: var(--text-secondary);
     font-size: 13px;
   }
   span {
-    color: #2563eb;
+    color: var(--admin-accent);
     font-size: 12px;
-    background: #eff6ff;
+    background: #fef2f2;
     padding: 2px 8px;
     border-radius: 4px;
     margin-right: 8px;
@@ -190,100 +221,114 @@ const AdminSubjects = () => {
   };
 
   return (
-    <Layout>
-      <AdminSidebar />
-      <Main>
-        <Topbar accentColor="#2563eb" />
-        <Container>
-          <h1 style={{ marginBottom: "30px", color: "#1e293b" }}>
-            Manage Subjects
-          </h1>
+    <DashboardLayout role="admin">
+      <Container>
+        <Header>
+          <div>
+            <Title>
+              <span style={{ 
+                background: 'linear-gradient(135deg, #fca5a5 0%, #ef4444 100%)', 
+                color: 'white', 
+                padding: '8px', 
+                borderRadius: '10px',
+                display: 'flex'
+              }}>
+                <FaBook size={20} />
+              </span>
+              Manage Subjects
+            </Title>
+            <Subtitle>Add or remove subjects for classes</Subtitle>
+          </div>
+        </Header>
 
-          <FormCard onSubmit={handleSubmit}>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: "16px",
-              }}
-            >
-              <InputGroup>
-                <Label>Subject Name</Label>
-                <Input
-                  type="text"
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  required
-                />
-              </InputGroup>
-              <InputGroup>
-                <Label>Subject Code</Label>
-                <Input
-                  type="text"
-                  value={formData.code}
-                  onChange={(e) =>
-                    setFormData({ ...formData, code: e.target.value })
-                  }
-                  required
-                />
-              </InputGroup>
-            </div>
-
+        <FormCard onSubmit={handleSubmit}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "16px",
+            }}
+          >
             <InputGroup>
-              <Label>Class</Label>
-              <Select
-                value={formData.className}
+              <Label>Subject Name</Label>
+              <Input
+                type="text"
+                value={formData.name}
                 onChange={(e) =>
-                  setFormData({ ...formData, className: e.target.value })
+                  setFormData({ ...formData, name: e.target.value })
                 }
                 required
-              >
-                <option value="">Select Class</option>
-                {uniqueClasses.map((className, index) => (
-                  <option key={index} value={className}>
-                    Class {className}
-                  </option>
-                ))}
-              </Select>
+                placeholder="e.g. Mathematics"
+              />
             </InputGroup>
+            <InputGroup>
+              <Label>Subject Code</Label>
+              <Input
+                type="text"
+                value={formData.code}
+                onChange={(e) =>
+                  setFormData({ ...formData, code: e.target.value })
+                }
+                required
+                placeholder="e.g. MAT101"
+              />
+            </InputGroup>
+          </div>
 
-            <Button type="submit">Add Subject</Button>
-          </FormCard>
+          <InputGroup>
+            <Label>Class</Label>
+            <Select
+              value={formData.className}
+              onChange={(e) =>
+                setFormData({ ...formData, className: e.target.value })
+              }
+              required
+            >
+              <option value="">Select Class</option>
+              {uniqueClasses.map((className, index) => (
+                <option key={index} value={className}>
+                  Class {className}
+                </option>
+              ))}
+            </Select>
+          </InputGroup>
 
-          <SubjectList>
-            {loading ? (
-              <p>Loading subjects...</p>
-            ) : (
-              subjects.map((subject) => (
-                <SubjectItem key={subject._id}>
-                  <SubjectInfo>
-                    <h4>{subject.name}</h4>
-                    <p>Code: {subject.code}</p>
-                    {subject.classes && subject.classes.length > 0 && (
-                      <div style={{ marginTop: "8px" }}>
-                        <span>
-                          Class: {subject.classes[0].name} (All Sections)
-                        </span>
-                      </div>
-                    )}
-                  </SubjectInfo>
-                  <DeleteButton onClick={() => handleDelete(subject._id)}>
-                    <FaTrash />
-                  </DeleteButton>
-                </SubjectItem>
-              ))
-            )}
-            {!loading && subjects.length === 0 && (
-              <p style={{ textAlign: "center", color: "#64748b" }}>
-                No subjects found. Add one above.
-              </p>
-            )}
-          </SubjectList>
-        </Container>
-      </Main>
-    </Layout>
+          <Button type="submit">
+            <FaPlus /> Add Subject
+          </Button>
+        </FormCard>
+
+        <SubjectList>
+          {loading ? (
+            <p style={{ color: 'var(--text-secondary)', textAlign: 'center' }}>Loading subjects...</p>
+          ) : (
+            subjects.map((subject) => (
+              <SubjectItem key={subject._id}>
+                <SubjectInfo>
+                  <h4>{subject.name}</h4>
+                  <p>Code: {subject.code}</p>
+                  {subject.classes && subject.classes.length > 0 && (
+                    <div style={{ marginTop: "8px" }}>
+                      <span>
+                        Class: {subject.classes[0].name} (All Sections)
+                      </span>
+                    </div>
+                  )}
+                </SubjectInfo>
+                <DeleteButton onClick={() => handleDelete(subject._id)} title="Delete Subject">
+                  <FaTrash />
+                </DeleteButton>
+              </SubjectItem>
+            ))
+          )}
+          {!loading && subjects.length === 0 && (
+            <p style={{ textAlign: "center", color: "var(--text-secondary)", marginTop: '20px' }}>
+              No subjects found. Add one above.
+            </p>
+          )}
+        </SubjectList>
+      </Container>
+    </DashboardLayout>
   );
 };
 

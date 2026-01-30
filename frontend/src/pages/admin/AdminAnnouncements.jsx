@@ -1,36 +1,46 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
-import AdminSidebar from "./AdminSidebar";
-import Topbar from "../../components/common/Topbar";
+import DashboardLayout from "../../components/common/DashboardLayout";
 import { adminAPI } from "../../services/api";
-import { FaTrash } from "react-icons/fa";
-
-const Layout = styled.div`
-  display: flex;
-  min-height: 100vh;
-`;
-
-const Main = styled.main`
-  margin-left: 250px;
-  flex: 1;
-  padding: 30px;
-  background: #f8fafc;
-`;
+import { FaTrash, FaBullhorn, FaPaperPlane } from "react-icons/fa";
 
 const Container = styled.div`
   max-width: 800px;
   margin: 0 auto;
 `;
 
+const Header = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+`;
+
+const Title = styled.h1`
+  font-size: 28px;
+  color: var(--text-primary);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+`;
+
+const Subtitle = styled.p`
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-top: 5px;
+`;
+
 const FormCard = styled.form`
   background: white;
   padding: 24px;
   border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-sm);
   margin-bottom: 30px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  border: 1px solid var(--border);
 `;
 
 const InputGroup = styled.div`
@@ -42,49 +52,59 @@ const InputGroup = styled.div`
 const Label = styled.label`
   font-size: 14px;
   font-weight: 500;
-  color: #64748b;
+  color: var(--text-secondary);
 `;
 
 const Input = styled.input`
   padding: 10px 14px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 14px;
   outline: none;
+  background: var(--background);
+  color: var(--text-primary);
 
   &:focus {
-    border-color: #2563eb;
+    border-color: var(--admin-accent);
+    background: white;
   }
 `;
 
 const TextArea = styled.textarea`
   padding: 10px 14px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 14px;
   outline: none;
   min-height: 100px;
   resize: vertical;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: inherit;
 
   &:focus {
-    border-color: #2563eb;
+    border-color: var(--admin-accent);
+    background: white;
   }
 `;
 
 const Select = styled.select`
   padding: 10px 14px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 14px;
   outline: none;
+  background: var(--background);
+  color: var(--text-primary);
 
   &:focus {
-    border-color: #2563eb;
+    border-color: var(--admin-accent);
+    background: white;
   }
 `;
 
 const Button = styled.button`
-  background: #2563eb;
+  background: linear-gradient(135deg, var(--admin-accent) 0%, #dc2626 100%);
   color: white;
   padding: 12px;
   border: none;
@@ -92,9 +112,14 @@ const Button = styled.button`
   font-weight: 600;
   cursor: pointer;
   align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
 
   &:hover {
-    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
   }
 `;
 
@@ -108,17 +133,24 @@ const AnnouncementItem = styled.div`
   background: white;
   padding: 20px;
   border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
 `;
 
 const AnnouncementInfo = styled.div`
   flex: 1;
   h4 {
     margin: 0 0 8px 0;
-    color: #1e293b;
+    color: var(--text-primary);
     font-size: 16px;
     display: flex;
     align-items: center;
@@ -126,7 +158,7 @@ const AnnouncementInfo = styled.div`
   }
   p {
     margin: 0;
-    color: #475569;
+    color: var(--text-primary);
     font-size: 14px;
     line-height: 1.5;
   }
@@ -135,18 +167,19 @@ const AnnouncementInfo = styled.div`
     display: flex;
     gap: 16px;
     font-size: 12px;
-    color: #64748b;
+    color: var(--text-secondary);
   }
 `;
 
 const AudienceBadge = styled.span`
-  background: #e2e8f0;
-  color: #475569;
+  background: var(--background);
+  color: var(--text-secondary);
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 11px;
   text-transform: uppercase;
   font-weight: 600;
+  border: 1px solid var(--border);
 `;
 
 const DeleteButton = styled.button`
@@ -211,93 +244,105 @@ const AdminAnnouncements = () => {
   };
 
   return (
-    <Layout>
-      <AdminSidebar />
-      <Main>
-        <Topbar accentColor="#2563eb" />
-        <Container>
-          <h1 style={{ marginBottom: "30px", color: "#1e293b" }}>
-            Announcements
-          </h1>
+    <DashboardLayout role="admin">
+      <Container>
+        <Header>
+          <div>
+            <Title>
+              <span style={{ 
+                background: 'linear-gradient(135deg, #fca5a5 0%, #ef4444 100%)', 
+                color: 'white', 
+                padding: '8px', 
+                borderRadius: '10px',
+                display: 'flex'
+              }}>
+                <FaBullhorn size={20} />
+              </span>
+              Announcements
+            </Title>
+            <Subtitle>Manage school-wide announcements and notices</Subtitle>
+          </div>
+        </Header>
 
-          <FormCard onSubmit={handleSubmit}>
-            <InputGroup>
-              <Label>Title</Label>
-              <Input
-                type="text"
-                value={formData.title}
-                onChange={(e) =>
-                  setFormData({ ...formData, title: e.target.value })
-                }
-                required
-                placeholder="e.g. School Holiday Notice"
-              />
-            </InputGroup>
+        <FormCard onSubmit={handleSubmit}>
+          <InputGroup>
+            <Label>Title</Label>
+            <Input
+              type="text"
+              value={formData.title}
+              onChange={(e) =>
+                setFormData({ ...formData, title: e.target.value })
+              }
+              required
+              placeholder="e.g. School Holiday Notice"
+            />
+          </InputGroup>
 
-            <InputGroup>
-              <Label>Content</Label>
-              <TextArea
-                value={formData.content}
-                onChange={(e) =>
-                  setFormData({ ...formData, content: e.target.value })
-                }
-                required
-                placeholder="Details of the announcement..."
-              />
-            </InputGroup>
+          <InputGroup>
+            <Label>Content</Label>
+            <TextArea
+              value={formData.content}
+              onChange={(e) =>
+                setFormData({ ...formData, content: e.target.value })
+              }
+              required
+              placeholder="Details of the announcement..."
+            />
+          </InputGroup>
 
-            <InputGroup>
-              <Label>Audience</Label>
-              <Select
-                value={formData.audience}
-                onChange={(e) =>
-                  setFormData({ ...formData, audience: e.target.value })
-                }
-              >
-                <option value="all">Entire School</option>
-                <option value="students">Students Only</option>
-                <option value="teachers">Teachers Only</option>
-                <option value="parents">Parents Only</option>
-              </Select>
-            </InputGroup>
+          <InputGroup>
+            <Label>Audience</Label>
+            <Select
+              value={formData.audience}
+              onChange={(e) =>
+                setFormData({ ...formData, audience: e.target.value })
+              }
+            >
+              <option value="all">Entire School</option>
+              <option value="students">Students Only</option>
+              <option value="teachers">Teachers Only</option>
+              <option value="parents">Parents Only</option>
+            </Select>
+          </InputGroup>
 
-            <Button type="submit">Post Announcement</Button>
-          </FormCard>
+          <Button type="submit">
+            <FaPaperPlane /> Post Announcement
+          </Button>
+        </FormCard>
 
-          <AnnouncementList>
-            {loading ? (
-              <p>Loading announcements...</p>
-            ) : (
-              announcements.map((announcement) => (
-                <AnnouncementItem key={announcement._id}>
-                  <AnnouncementInfo>
-                    <h4>
-                      {announcement.title}
-                      <AudienceBadge>{announcement.audience}</AudienceBadge>
-                    </h4>
-                    <p>{announcement.content}</p>
-                    <div className="meta">
-                      <span>
-                        Posted:{" "}
-                        {new Date(announcement.date).toLocaleDateString()}
-                      </span>
-                    </div>
-                  </AnnouncementInfo>
-                  <DeleteButton onClick={() => handleDelete(announcement._id)}>
-                    <FaTrash />
-                  </DeleteButton>
-                </AnnouncementItem>
-              ))
-            )}
-            {!loading && announcements.length === 0 && (
-              <p style={{ textAlign: "center", color: "#64748b" }}>
-                No announcements found. Post one above.
-              </p>
-            )}
-          </AnnouncementList>
-        </Container>
-      </Main>
-    </Layout>
+        <AnnouncementList>
+          {loading ? (
+            <p style={{ color: 'var(--text-secondary)', textAlign: 'center' }}>Loading announcements...</p>
+          ) : (
+            announcements.map((announcement) => (
+              <AnnouncementItem key={announcement._id}>
+                <AnnouncementInfo>
+                  <h4>
+                    {announcement.title}
+                    <AudienceBadge>{announcement.audience}</AudienceBadge>
+                  </h4>
+                  <p>{announcement.content}</p>
+                  <div className="meta">
+                    <span>
+                      Posted:{" "}
+                      {new Date(announcement.date).toLocaleDateString()}
+                    </span>
+                  </div>
+                </AnnouncementInfo>
+                <DeleteButton onClick={() => handleDelete(announcement._id)} title="Delete Data">
+                  <FaTrash />
+                </DeleteButton>
+              </AnnouncementItem>
+            ))
+          )}
+          {!loading && announcements.length === 0 && (
+            <p style={{ textAlign: "center", color: "var(--text-secondary)", marginTop: '20px' }}>
+              No announcements found. Post one above.
+            </p>
+          )}
+        </AnnouncementList>
+      </Container>
+    </DashboardLayout>
   );
 };
 

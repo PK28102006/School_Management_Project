@@ -7,7 +7,9 @@ const {
   getAllStudents, getAllTeachers, getAllParents,
   addClass, getClasses, deleteClass,
   addSubject, getSubjects, deleteSubject,
-  addAnnouncement, getAnnouncements, deleteAnnouncement
+  addAnnouncement, getAnnouncements, deleteAnnouncement,
+  deleteStudent, deleteTeacher, deleteParent,
+  updateStudent, updateTeacher, updateParent
 } = require('../controllers/adminController');
 
 const router = express.Router();
@@ -15,8 +17,16 @@ const router = express.Router();
 router.get('/dashboard', protect, authorize('admin'), getDashboard);
 router.post('/register', protect, authorize('admin'), registerUser);
 router.get('/students', protect, authorize('admin'), getAllStudents);
+router.delete('/students/:id', protect, authorize('admin'), deleteStudent);
+router.put('/students/:id', protect, authorize('admin'), updateStudent);
+
 router.get('/teachers', protect, authorize('admin'), getAllTeachers);
+router.delete('/teachers/:id', protect, authorize('admin'), deleteTeacher);
+router.put('/teachers/:id', protect, authorize('admin'), updateTeacher);
+
 router.get('/parents', protect, authorize('admin'), getAllParents);
+router.delete('/parents/:id', protect, authorize('admin'), deleteParent);
+router.put('/parents/:id', protect, authorize('admin'), updateParent);
 
 // Classes Routes
 router.post('/classes', protect, authorize('admin'), addClass);
