@@ -17,7 +17,7 @@ const SidebarContainer = styled.div`
   width: 100%;
   height: 100%;
   background: var(--surface);
-  border-right: 1px solid var(--border);
+  /* border-right: 1px solid var(--border); Handled by wrapper now */
   display: flex;
   flex-direction: column;
   padding: 24px;

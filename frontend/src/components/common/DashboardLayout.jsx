@@ -49,15 +49,19 @@ const MenuButton = styled.button`
 `;
 
 const SidebarWrapper = styled.div`
+  width: 250px;
   height: 100vh;
   position: fixed;
   left: 0;
   top: 0;
   z-index: 1000;
+  background: white;
   transition: transform 0.3s ease;
+  border-right: 1px solid #e2e8f0;
 
   @media (max-width: 768px) {
     transform: translateX(${props => props.$isOpen ? '0' : '-100%'});
+    box-shadow: 4px 0 24px rgba(0,0,0,0.15); /* Add shadow for drawer effect */
   }
 `;
 

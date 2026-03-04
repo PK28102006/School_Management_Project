@@ -6,18 +6,14 @@ import { FiLogOut, FiUser } from "react-icons/fi";
 import { FaSchool } from "react-icons/fa";
 
 const SidebarContainer = styled.div`
-  width: 250px;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   background: white;
-  border-right: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
-  position: fixed;
-  left: 0;
-  top: 0;
   padding: 24px;
-  z-index: 100;
-  transition: all 0.3s ease;
+  overflow-y: auto;
+  /* Removed fixed positioning as it's now handled by the layout wrapper */
 `;
 
 const Header = styled.div`

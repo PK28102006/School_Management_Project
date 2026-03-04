@@ -355,7 +355,7 @@ const About = () => {
           <LeadershipGrid>
             <LeaderCard>
               <Avatar><FaUserTie size={48} /></Avatar>
-              <LeaderName>Dr. Robert Chen</LeaderName>
+              <LeaderName>Dr. Vadivel</LeaderName>
               <LeaderRole>Chairman</LeaderRole>
               <LeaderQuote>
                 "Education is not just about filling a bucket, but lighting a fire. 
@@ -366,7 +366,7 @@ const About = () => {
 
             <LeaderCard>
               <Avatar><FaChalkboardTeacher size={48} /></Avatar>
-              <LeaderName>Dr. Sarah Johnson</LeaderName>
+              <LeaderName>Dr. Ram Raj</LeaderName>
               <LeaderRole>Principal</LeaderRole>
               <LeaderQuote>
                 "At Horizon Public School, we believe in nurturing the whole child. 

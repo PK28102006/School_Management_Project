@@ -113,6 +113,7 @@ const markAttendance = async (req, res) => {
 
     res.json({ message: "Attendance marked successfully" });
   } catch (error) {
+    console.error("Error marking attendance:", error);
     res.status(500).json({ message: error.message });
   }
 };

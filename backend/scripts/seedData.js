@@ -11,7 +11,7 @@ const Admin = require('../models/Admin');
 const connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/school_management');
-    console.log('EduPortal Db is connected');
+    console.log('HorizonSchool Db is connected');
   } catch (error) {
     console.error(error);
     process.exit(1);

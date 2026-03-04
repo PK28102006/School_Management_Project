@@ -30,26 +30,35 @@ const BackLink = styled(Link)`
   font-size: 14px;
   transition: all 0.2s ease;
   font-weight: 500;
+  z-index: 20;
 
   &:hover {
     color: var(--text-primary);
     transform: translateX(-4px);
   }
+
+  @media (max-width: 768px) {
+    top: 20px;
+    left: 20px;
+    color: white; /* Visible against red header if overlap occurs, or keep dark if outside */
+  }
 `;
 
 const LoginCard = styled.div`
   display: flex;
-  width: 1000px;
-  height: 600px;
+  width: 100%;
+  max-width: 1000px; /* Changed from fixed 1000px */
+  min-height: 600px; /* Changed from fixed height */
   background: var(--surface);
   border-radius: 24px;
   overflow: hidden;
   box-shadow: var(--shadow-lg);
   border: 1px solid var(--border);
 
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     flex-direction: column;
     height: auto;
+    min-height: auto;
   }
 `;
 
@@ -72,6 +81,12 @@ const LeftPanel = styled.div`
     bottom: 0;
     background: radial-gradient(circle at top right, rgba(255,255,255,0.2) 0%, transparent 60%);
   }
+
+  @media (max-width: 900px) {
+    padding: 40px 24px;
+    align-items: center;
+    text-align: center;
+  }
 `;
 
 const RightPanel = styled.div`
@@ -81,6 +96,10 @@ const RightPanel = styled.div`
   flex-direction: column;
   justify-content: center;
   background: var(--surface);
+
+  @media (max-width: 480px) {
+    padding: 40px 24px;
+  }
 `;
 
 const Title = styled.h2`
@@ -90,6 +109,10 @@ const Title = styled.h2`
   font-weight: 700;
   letter-spacing: -0.5px;
   z-index: 10;
+
+  @media (max-width: 900px) {
+    font-size: 28px;
+  }
 `;
 
 const Description = styled.p`
@@ -98,6 +121,11 @@ const Description = styled.p`
   line-height: 1.6;
   margin-bottom: 40px;
   z-index: 10;
+  
+  @media (max-width: 900px) {
+    font-size: 15px;
+    margin-bottom: 30px;
+  }
 `;
 
 const IconWrapper = styled.div`
@@ -115,6 +143,12 @@ const IconWrapper = styled.div`
   backdrop-filter: blur(10px);
   box-shadow: 0 20px 40px rgba(0,0,0,0.1);
   z-index: 10;
+
+  @media (max-width: 900px) {
+    width: 100px;
+    height: 100px;
+    font-size: 48px;
+  }
 `;
 
 const RoleLabel = styled.p`
@@ -132,6 +166,12 @@ const PanelFooter = styled.p`
   color: rgba(255, 255, 255, 0.8);
   font-size: 12px;
   z-index: 10;
+
+  @media (max-width: 900px) {
+    position: static;
+    margin-top: 30px;
+    text-align: center;
+  }
 `;
 
 const FormTitle = styled.h3`
